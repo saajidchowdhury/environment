@@ -421,10 +421,10 @@ CLAUDE.md, Python runs go directly on gibbs (foreground under two minutes,
 otherwise `nohup` with `out.txt` and `p.pid`), not through Slurm, unless asked.
  
 Policy and guardrails:
-- **Never use more than half the physical cores**, at most 16 of 32. Set `-j`,
-  `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and any process
-  pool explicitly, and state the number used. Under Slurm,
-  `--cpus-per-task=16` does this for you.
+- Any number of cores may be used. Set `-j`, `OMP_NUM_THREADS`,
+  `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and any process pool explicitly,
+  and state the number used: defaults take all 64 logical CPUs and
+  oversubscribe when nested. Under Slurm, request them with `--cpus-per-task`.
 - Check `uptime` and `ps` before starting anything long; the machine is shared.
 - No package installs (no sudo, and shared). Use a venv in a personal directory.
 Quirks:

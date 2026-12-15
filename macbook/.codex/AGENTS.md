@@ -48,8 +48,9 @@ and core type. Landau's login shell prepends `/opt/anaconda3` (MKL numpy); use
 `ssh gibbs '<cmd>'`. Research dir `/home/gibbs/Desktop/saajid`. Run Python
 directly on gibbs, not through Slurm or debroglie, unless asked. Under two
 minutes: foreground. Over: `nohup`, stdout and stderr to `out.txt`, PID to
-`p.pid`. Never exceed half the physical cores (16 of 32): set `-j`,
-`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, pool sizes, and state the number.
+`p.pid`. Any number of cores may be used, but set `-j`, `OMP_NUM_THREADS`,
+`MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, and pool sizes explicitly, and state
+the number: defaults take all 64 logical CPUs and oversubscribe when nested.
 
 # SeaWulf cluster
 Job name is exactly the basename of the directory holding the submit script,
